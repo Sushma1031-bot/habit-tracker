@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #0f1117;
+  color: #e7e9ee;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.add-habit-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.add-habit-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #2a2d38;
+  background: #1a1d27;
+  color: #e7e9ee;
+  font-size: 14px;
+}
+
+.add-habit-form input:focus {
+  outline: 2px solid #6c5ce7;
+}
+
+.add-habit-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #6c5ce7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-habit-form button:hover {
+  background: #5a4bd1;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.habit-card {
+  background: #1a1d27;
+  border: 1px solid #2a2d38;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.1s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.habit-card:hover {
+  border-color: #6c5ce7;
+}
+
+.habit-card.active {
+  border-color: #6c5ce7;
+  background: #22263a;
+}
+
+.habit-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.habit-name {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-streak {
+  font-size: 12px;
+  color: #ffb454;
+}
+
+.habit-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.habit-card-actions button {
+  border: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toggle-today-btn {
+  background: #2a2d38;
+  color: #8bd17c;
+}
+
+.toggle-today-btn.done {
+  background: #2f7d3c;
+  color: white;
+}
+
+.delete-btn {
+  background: #2a2d38;
+  color: #ff6b6b;
+}
+
+.delete-btn:hover {
+  background: #4a1f24;
+}
+
+.habit-detail {
+  background: #1a1d27;
+  border: 1px solid #2a2d38;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 400px;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 350px;
+  color: #6a6f7e;
+  text-align: center;
+  padding: 20px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-header h2 {
+  font-size: 20px;
+}
+
+.detail-stats {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #9aa0b0;
+}
+
+.detail-stats strong {
+  color: #ffb454;
+  font-size: 16px;
+  display: block;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .calendar-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #22263a;
+  border: 1px solid #2a2d38;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+  font-size: 11px;
+  color: #8b90a0;
+  user-select: none;
+}
+
+.day-cell:hover {
+  transform: scale(1.06);
+  border-color: #6c5ce7;
+}
+
+.day-cell.completed {
+  background: #2f7d3c;
+  color: white;
+  border-color: #3a9a4a;
+}
+
+.day-cell.future {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.day-cell .date-num {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.day-cell .date-label {
+  font-size: 9px;
+  opacity: 0.8;
+}

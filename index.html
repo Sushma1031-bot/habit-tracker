@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header">
+    <h1>🔥 Habit Tracker</h1>
+    <form id="add-habit-form" class="add-habit-form">
+      <input type="text" id="habit-input" placeholder="Add a new habit (e.g. Drink water)" required>
+      <button type="submit">Add Habit</button>
+    </form>
+  </header>
+
+  <main class="main-layout">
+    <aside class="habit-list" id="habit-list">
+      <!-- Habit cards injected here -->
+    </aside>
+
+    <section class="habit-detail" id="habit-detail">
+      <div class="empty-state" id="empty-state">
+        <p>Select a habit or add a new one to see its 30-day calendar.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<template id="habit-card-template">
+  <div class="habit-card" data-id="">
+    <div class="habit-card-main">
+      <span class="habit-name"></span>
+      <span class="habit-streak"></span>
+    </div>
+    <div class="habit-card-actions">
+      <button class="toggle-today-btn" title="Toggle today">✔</button>
+      <button class="delete-btn" title="Delete habit">✕</button>
+    </div>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
